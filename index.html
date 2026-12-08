@@ -1061,7 +1061,7 @@ body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg 
 <script>
 (function () {
   /* ===== CONFIGURACIÓN: aquí se cambian los datos reales ===== */
-  var CONFIG = { calendlyMode: "link", whatsapp: "34600000000", email: "info@fincalastiesas.com", visita: "" /* enlace de Calendly «Visita a la finca» */ };
+  var CONFIG = { calendlyMode: "link", whatsapp: "34600000000", email: "info@fincalastiesas.com", visita: "https://calendly.com/fincalastiesas-info/30min" /* enlace de Calendly «Visita a la finca» */ };
   function visitaURL(r) {
     if (CONFIG.visita) return CONFIG.visita + (CONFIG.visita.indexOf("?") > -1 ? "&" : "?") + "a1=" + encodeURIComponent(r.name);
     return "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Visita a la finca · " + r.name) + "&body=" + encodeURIComponent("Hola, me interesa la " + r.name + " y me gustaría visitar la finca.\nNombre:\nTeléfono:\nDía y hora que me vienen bien:");
