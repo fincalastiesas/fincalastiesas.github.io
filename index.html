@@ -792,7 +792,7 @@ body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg 
 .feat2__h{margin:0 0 clamp(1.2rem,3vw,2rem);font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:500;line-height:1.05}
 .feat2__h em{font-style:italic;color:var(--olive-ink)}
 .feat2__grid{display:grid;gap:clamp(1rem,2.5vw,1.8rem)}
-@media (min-width:760px){.feat2__grid{grid-template-columns:1fr 1fr}}
+@media (min-width:760px){.feat2__grid{grid-template-columns:1fr 1fr}.feat2__grid.is-one{grid-template-columns:minmax(0,560px);justify-content:center}}
 .fcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(28,42,33,.5);min-width:0}
 .fcard__media{position:relative;aspect-ratio:16/10;background:var(--bg)}
 .fcard__media img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1076,7 +1076,7 @@ body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg 
   /* Habitaciones (la numeración y la superficie salen de la maqueta). Baño, armario y exterior: asignados por cercanía en plano, a confirmar. */
   var ROOMS = {
     h1: { tipo: "doble", plan: "h1", status: "busy", reserved: true, pill: "Reservada", when: "11 de enero de 2027", term: "6 meses", price: 450, armario: "Armario empotrado", bano: "Baño 1 · a compartir", ext: "Terraza propia al este", photos: ["img/room-a.jpg"], cal: "https://calendly.com/TU-USUARIO/habitacion-1" },
-    h2: { tipo: "individual", plan: "h2", status: "busy", reserved: true, pre: true, pill: "Pre-reservada", when: "11 de enero de 2027", term: "3 meses", price: 400, armario: "Armario empotrado en el pasillo, con su llave", bano: "Baño 1 · a compartir", photos: [], cal: "https://calendly.com/TU-USUARIO/habitacion-2" },
+    h2: { tipo: "individual", plan: "h2", status: "busy", reserved: true, pre: true, pill: "Pre-reservada", when: "11 de enero de 2027", until: "11 de abril de 2027", term: "3 meses", price: 400, armario: "Armario empotrado en el pasillo, con su llave", bano: "Baño 1 · a compartir", photos: [], cal: "https://calendly.com/TU-USUARIO/habitacion-2" },
     h3: { tipo: "por confirmar", status: "free", price: 300, armario: "Armario empotrado en el pasillo, con su llave", bano: "Baño 1 · a compartir", photos: ["img/room-c.jpg"], cal: "https://calendly.com/TU-USUARIO/habitacion-3" },
     h4: { status: "free", price: 410, armario: "Armario empotrado", bano: "Baño 2 · a compartir", photos: ["img/room-e.jpg"], cal: "https://calendly.com/TU-USUARIO/habitacion-4" },
     h5: { status: "busy", when: "28 feb 2027", price: 360, armario: "Armario empotrado", bano: "Baño 2 · a compartir", photos: ["img/room-d.jpg"], cal: "https://calendly.com/TU-USUARIO/habitacion-5" },
@@ -1428,7 +1428,7 @@ body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg 
 
   function renderSheet(id) {
     var r = ROOMS[id], s = STATUS[r.status];
-    var when = r.status === "off" ? "No disponible de forma permanente" : r.reno ? "Próximamente, por renovación · desde el 11 de enero de 2027" : r.reserved ? (r.pre ? "Pre-reservada" : "Reservada") + " desde el " + r.when + " · " + r.term : r.status === "free" ? "Disponible desde el 11 de enero de 2027" : (r.status === "soon" ? "Disponible desde el " + r.when : "Ocupada hasta el " + r.when);
+    var when = r.status === "off" ? "No disponible de forma permanente" : r.reno ? "Próximamente, por renovación · desde el 11 de enero de 2027" : r.reserved ? (r.pre ? "Pre-reservada hasta el " + r.until + " · libre a partir de esa fecha" : "Reservada desde el " + r.when + " · " + r.term) : r.status === "free" ? "Disponible desde el 11 de enero de 2027" : (r.status === "soon" ? "Disponible desde el " + r.when : "Ocupada hasta el " + r.when);
     var cta = "Ver disponibilidad";
     var nSl = r.photos.length + (r.plan ? 1 : 0);
     var gal = r.photos.length
@@ -1583,7 +1583,8 @@ body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg 
   /* Habitaciones destacadas: 2 y 4 */
   function renderFeatured() {
     var box = document.getElementById("featGrid"); if (!box) return;
-    box.innerHTML = ["h2", "h9"].map(function (id) {
+    var FEAT = ["h9"]; box.classList.toggle("is-one", FEAT.length === 1);
+    box.innerHTML = FEAT.map(function (id) {
       var r = ROOMS[id], tipo = r.tipo === "doble" ? "Doble" : r.tipo === "individual" ? "Individual" : "Habitación";
       var media = '<div class="feat2__plan">' + roomPlan(r) + '</div>';
       return '<article class="fcard">' +
