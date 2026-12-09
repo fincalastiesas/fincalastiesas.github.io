@@ -1076,7 +1076,7 @@ body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg 
   /* Habitaciones (la numeración y la superficie salen de la maqueta). Baño, armario y exterior: asignados por cercanía en plano, a confirmar. */
   var ROOMS = {
     h1: { tipo: "doble", plan: "h1", status: "busy", reserved: true, pill: "Reservada", when: "11 de enero de 2027", term: "6 meses", price: 450, armario: "Armario empotrado", bano: "Baño 1 · a compartir", ext: "Terraza propia al este", photos: ["img/room-a.jpg"], cal: "https://calendly.com/TU-USUARIO/habitacion-1" },
-    h2: { tipo: "individual", plan: "h2", status: "free", when: "11 de enero de 2027", price: 325, armario: "Armario empotrado en el pasillo, con su llave", bano: "Baño 1 · a compartir", photos: [], cal: "https://calendly.com/TU-USUARIO/habitacion-2" },
+    h2: { tipo: "individual", plan: "h2", status: "busy", reserved: true, pre: true, pill: "Pre-reservada", when: "11 de enero de 2027", term: "3 meses", price: 400, armario: "Armario empotrado en el pasillo, con su llave", bano: "Baño 1 · a compartir", photos: [], cal: "https://calendly.com/TU-USUARIO/habitacion-2" },
     h3: { tipo: "por confirmar", status: "free", price: 300, armario: "Armario empotrado en el pasillo, con su llave", bano: "Baño 1 · a compartir", photos: ["img/room-c.jpg"], cal: "https://calendly.com/TU-USUARIO/habitacion-3" },
     h4: { status: "free", price: 410, armario: "Armario empotrado", bano: "Baño 2 · a compartir", photos: ["img/room-e.jpg"], cal: "https://calendly.com/TU-USUARIO/habitacion-4" },
     h5: { status: "busy", when: "28 feb 2027", price: 360, armario: "Armario empotrado", bano: "Baño 2 · a compartir", photos: ["img/room-d.jpg"], cal: "https://calendly.com/TU-USUARIO/habitacion-5" },
@@ -1428,7 +1428,7 @@ body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg 
 
   function renderSheet(id) {
     var r = ROOMS[id], s = STATUS[r.status];
-    var when = r.status === "off" ? "No disponible de forma permanente" : r.reno ? "Próximamente, por renovación · desde el 11 de enero de 2027" : r.reserved ? "Reservada desde el " + r.when + " · " + r.term : r.status === "free" ? "Disponible desde el 11 de enero de 2027" : (r.status === "soon" ? "Disponible desde el " + r.when : "Ocupada hasta el " + r.when);
+    var when = r.status === "off" ? "No disponible de forma permanente" : r.reno ? "Próximamente, por renovación · desde el 11 de enero de 2027" : r.reserved ? (r.pre ? "Pre-reservada" : "Reservada") + " desde el " + r.when + " · " + r.term : r.status === "free" ? "Disponible desde el 11 de enero de 2027" : (r.status === "soon" ? "Disponible desde el " + r.when : "Ocupada hasta el " + r.when);
     var cta = "Ver disponibilidad";
     var nSl = r.photos.length + (r.plan ? 1 : 0);
     var gal = r.photos.length
@@ -1587,11 +1587,11 @@ body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg 
       var r = ROOMS[id], tipo = r.tipo === "doble" ? "Doble" : r.tipo === "individual" ? "Individual" : "Habitación";
       var media = '<div class="feat2__plan">' + roomPlan(r) + '</div>';
       return '<article class="fcard">' +
-        '<div class="fcard__media">' + media + '<span class="fcard__badge">Recién reformada</span><span class="fcard__tag">Así quedará</span>' + '</div>' +
+        '<div class="fcard__media">' + media + '<span class="fcard__badge">' + (r.pre ? 'Pre-reservada · ' + r.term : 'Recién reformada') + '</span><span class="fcard__tag">Así quedará</span>' + '</div>' +
         '<div class="fcard__body"><p class="fcard__k">Planta alta · ' + tipo + ' · ≈ ' + fmt(r.m2) + ' m²</p>' +
         '<h3>' + r.name + '</h3>' +
         '<p class="fcard__price"><b>' + r.price + ' €</b><span>al mes + gastos</span></p>' +
-        '<button class="btn fcard__btn" type="button" data-feat="' + id + '">Reserva ya</button></div></article>';
+        '<button class="btn fcard__btn" type="button" data-feat="' + id + '">' + (r.reserved ? 'Ver habitación' : 'Reserva ya') + '</button></div></article>';
     }).join("");
     box.addEventListener("click", function (e) {
       var b = e.target.closest("[data-feat]"); if (!b) return;
